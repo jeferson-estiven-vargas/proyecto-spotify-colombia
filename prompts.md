@@ -164,20 +164,128 @@ Pega aquí el prompt completo, tal como lo escribiste.
 
 *Usa la IA para construir el diccionario de datos (variable, descripción, tipo en Pandas, tipo de variable estadística y unidad) y para revisar si quedaron problemas de calidad pendientes de la EV05.*
 
+
 **Prompt 1:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Contexto estructurado, Delimitadores, Encadenamiento de prompts |
+| Objetivo del prompt | Obtener las subpreguntas y el diccionario de datos a partir de la estructura real del dataset procesado |
+| Evidencia del resultado | Celdas 7 a 11 de `notebooks/analytical_report.ipynb` |
 
 ```text
+$ python -c "
+import pandas as pd
+p = 'data/processed/'
+top50 = pd.read_csv(p + 'top50_co_2024_clean.csv', parse_dates=['snapshot_date'])
+print('top50', top50.shape)
+print(top50.dtypes.to_string())
+print()
+print(top50.head(3).T.to_string())
+print()
+print('Nulos:'); print(top50.isna().sum()[top50.isna().sum() > 0].to_string())
+for f in ['genre_summary', 'genre_monthly_share', 'artist_summary']:
+    df = pd.read_csv(p + f + '.csv')
+    print(); print('---', f, df.shape); print(df.dtypes.to_string())
+"
+top50 (17300, 30)
+snapshot_date         datetime64[us]
+month                          int64
+daily_rank                     int64
+rank_band                        str
+daily_movement                 int64
+weekly_movement                int64
+spotify_id                       str
+name                             str
+artists                          str
+main_artist                      str
+artist_count                   int64
+genre                            str
+genre_confidence                 str
+popularity                     int64
+is_explicit                     bool
+album_name                       str
+album_release_date               str
+duration_ms                    int64
+danceability                 float64
+energy                       float64
+key                            int64
+loudness                     float64
+mode                           int64
+speechiness                  float64
+acousticness                 float64
+instrumentalness             float64
+liveness                     float64
+valence                      float64
+tempo                        float64
+time_signature                 int64
 
+                                         0                                    1                       2
+snapshot_date          2024-01-01 00:00:00                  2024-01-01 00:00:00     2024-01-01 00:00:00
+month                                    1                                    1                       1
+daily_rank                               1                                    2                       3
+rank_band                           Top 10                               Top 10                  Top 10
+daily_movement                           0                                    0                       0
+weekly_movement                          0                                    0                       0
+spotify_id          7bywjHOc0wSjGGbj04XbVi               7iQXYTyuG13aoeHxGG28Nh  05sO6FK8E9l2cfwnEUTjHq
+name                                  LUNA                          PERRO NEGRO             CUAL ES ESA
+artists                    Feid, ATL Jacob                      Bad Bunny, Feid             Feid, Pirlo
+main_artist                           Feid                            Bad Bunny                    Feid
+artist_count                             2                                    2                       2
+genre                        Urbano latino                        Urbano latino           Urbano latino
+genre_confidence                      alta                                 alta                    alta
+popularity                              90                                   94                      79
+is_explicit                          False                                 True                    True
+album_name                  FERXXOCALIPSIS  nadie sabe lo que va a pasar mañana          FERXXOCALIPSIS
+album_release_date              2023-12-01                           2023-10-13              2023-12-01
+duration_ms                         196800                               162767                  172506
+danceability                         0.774                                0.911                   0.916
+energy                                0.86                                0.778                   0.481
+key                                      7                                    5                       6
+loudness                            -2.888                               -2.248                  -4.483
+mode                                     0                                    1                       0
+speechiness                           0.13                                0.262                   0.194
+acousticness                         0.131                               0.0887                  0.0179
+instrumentalness                       0.0                             0.000022                     0.0
+liveness                             0.116                                0.179                   0.121
+valence                              0.446                                0.345                   0.714
+tempo                              100.019                               96.057                  95.998
+time_signature                           4                                    4                       4
+
+Nulos:
+Series([], )
+
+--- genre_summary (10, 8)
+genre                          str
+apariciones                  int64
+canciones                    int64
+artistas                     int64
+mejor_posicion               int64
+posicion_promedio          float64
+porcentaje                 float64
+apariciones_por_cancion    float64
+
+--- genre_monthly_share (120, 3)
+month                 int64
+genre                   str
+share_percentage    float64
+
+--- artist_summary (186, 10)
+main_artist                 str
+apariciones               int64
+canciones                 int64
+dias                      int64
+mejor_posicion            int64
+porcentaje              float64
+porcentaje_acumulado    float64
+genre                       str
+confidence                  str
+note                        str
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** validé el diccionario con `assert` (celda 9): las 30 columnas y sus tipos coinciden con `top50.dtypes`. Al ejecutar la celda 10 encontré que `genre_confidence` tiene un cuarto valor, `revisar` (391 filas), que la IA no había incluido; corregí la unidad a "alta/media/baja/revisar". Comprobé que las franjas de `rank_band` suman 17.300 y que "Sin clasificar" (2,26 %) coincide con la EV07.
+
 
 **Prompt 2:**
 
