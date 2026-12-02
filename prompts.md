@@ -25,7 +25,7 @@
 | Nombre del proyecto | Proyecto Spotify Colombia: géneros en el Top 50 de 2024 |
 | Pregunta analítica | ¿Qué géneros aparecen con más frecuencia en el Top 50 de Spotify de Colombia durante 2024? |
 | URL del repositorio | https://github.com/jeferson-estiven-vargas/proyecto-spotify-colombia |
-| Asistentes de IA usados (nombre y versión o modelo) | Claude (Claude Opus 5.5), Anthropi
+| Asistentes de IA usados (nombre y versión o modelo) | Claude (Claude Opus 5.5), Anthropic |
 
 ---
 
