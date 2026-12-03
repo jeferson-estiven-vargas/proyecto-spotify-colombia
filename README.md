@@ -1,178 +1,106 @@
 # Géneros musicales en el Top 50 de Spotify Colombia 2024
 
-Proyecto de ciencia de datos con Python y pandas: diagnóstico de calidad, limpieza, análisis y estructuración de los datos del Top 50 diario de Spotify en Colombia.
+Proyecto de ciencia de datos del programa **Tecnólogo en Análisis y Desarrollo de Software (SENA)**, guía GA1-220501094-01.
 
-**Programa:** Tecnólogo en Análisis y Desarrollo de Software (228118) – SENA
-**Aprendiz:** Jeferson Estiven Vargas
-**Instructor:** Carlos Enrique Navia Torres
-
-| Evidencia | Contenido | Notebook |
-| --- | --- | --- |
-| GA1-220501094-01-AA1-EV06 – Diagnosticar la calidad de datos | Inspección y diagnóstico de calidad | `notebooks/data_quality.ipynb` |
-| GA1-220501094-01-AA1-EV07 – Preparación, limpieza y estructuración de datos con Pandas | Limpieza, indicadores, combinación y exportación | `notebooks/data_preparation.ipynb` |
-
----
+| | |
+|---|---|
+| **Aprendiz** | Jeferson Estiven Vargas |
+| **Ficha** | 3169901 |
+| **Evidencia final** | GA1-220501094-01-AA1-EV09 – Informe analítico con apoyo de inteligencia artificial |
+| **Versión** | `v1.0.0` |
 
 ## Descripción
 
-El proyecto identifica qué géneros musicales dominan el Top 50 diario de Spotify en Colombia durante 2024.
+El proyecto identifica qué estilos musicales dominan lo que más se escucha en Colombia, para que **artistas, emisoras y organizadores de eventos** tomen decisiones basadas en datos. Se analizan las 17.300 apariciones del Top 50 diario de Spotify Colombia en 2024 (346 días × 50 posiciones), con un análisis de tipo **descriptivo**.
 
-## Propósito
-
-Que artistas, emisoras y organizadores de eventos puedan tomar decisiones basadas en datos sobre los estilos musicales que más se escuchan en Colombia.
-
-## Pregunta analítica
+**Pregunta analítica:**
 
 > ¿Qué géneros musicales aparecen con más frecuencia en el Top 50 diario de Spotify Colombia durante 2024?
 
-## Respuesta (EV07)
+## Resultados
 
-El **urbano latino** (reguetón, trap y estilos afines) domina el Top 50 de Colombia en 2024:
+El **urbano latino** domina con amplia ventaja: concentra el **79,82 %** de las apariciones, más de 13 veces el segundo género, el regional mexicano (6,05 %). Le siguen el pop (4,55 %) y la popular colombiana (2,86 %).
 
-| Indicador | Resultado |
-| --- | --- |
-| Participación en las apariciones del Top 50 | **79,82 %** (13.808 de 17.300) |
-| Participación en el Top 10 | **86,18 %** |
-| Días en el número 1 | **338 de 346 (97,69 %)**; *LUNA* de Feid fue número 1 durante 149 días |
-| Siguientes géneros | Regional mexicano (6,05 %), pop (4,55 %) y música popular colombiana (2,86 %) |
-| Validación con Spotify Charts (semana del 5 al 11 de enero) | Urbano latino: 80 % en Kaggle y 80 % en el Top 50 oficial |
+![Participación de cada género en el Top 50 de Spotify Colombia 2024](reports/figures/genre_share.png)
 
-Los demás géneros cambian por temporadas: el regional mexicano baja del 14,8 % en enero al 1,9 % en diciembre, el pop llega al 9,5 % en noviembre y el tropical aparece casi solo en diciembre y enero (música decembrina).
+Su dominio aumenta en las primeras posiciones: ocupa el **86,18 %** del Top 10 y el **97,69 %** de los días en el número 1.
 
-**Limitaciones:** se analizaron 346 de los 366 días (17 sin datos y 3 excluidos por listas mezcladas); cada canción recibe un solo género, el de su artista principal; y el 2,26 % de las apariciones quedó sin clasificar.
+![Composición por género de cada franja de posición](reports/figures/genre_by_rank_band.png)
 
-## Datasets
+**Hallazgos principales:**
+- El dominio del urbano latino es estable todo el año: entre 75,6 % y 82,9 % mensual.
+- El regional mexicano cae de 14,8 % en enero a un mínimo de 1,9 %.
+- Las canciones de urbano latino permanecen más tiempo en el ranking: son el 54,2 % de las canciones distintas, pero el 79,82 % de las apariciones.
+- Aparecer más no equivale a ser más popular, y las características de audio no explican el éxito de un género (|r| ≤ 0,26).
 
-### Originales (`data/raw/`, no se modifican)
-
-| Dataset | Archivo | Fuente | Contenido | ¿Está en el repositorio? |
-| --- | --- | --- | --- | --- |
-| 1 – Kaggle | `universal_top_spotify_songs.csv` | [Top Spotify Songs in 73 Countries](https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated) | Top 50 diario de 72 países y la lista Global (2.110.316 filas, 25 columnas) | **No** (unos 498 MB) |
-| 2 – Spotify Charts | `regional-co-weekly-2024-01-11.csv` | [Spotify Charts – Colombia semanal](https://charts.spotify.com/charts/view/regional-co-weekly/2024-01-11) | Top 200 de Colombia, semana que termina el 11 de enero de 2024 (200 filas, 9 columnas) | Sí |
-| 3 – Géneros por artista | `artist_genres.csv` | Tabla construida para el proyecto a partir de `reports/main_artists.csv` | Género y nivel de confianza de los 186 artistas principales | Sí |
-
-
-
-### Procesados (`data/processed/`, generados por `data_preparation.ipynb`)
-
-| Archivo | Filas × columnas | Contenido |
-| --- | --- | --- |
-| `top50_co_2024_clean.csv` | 17.300 × 30 | **Dataset consolidado**: una fila por aparición diaria en el Top 50 de Colombia 2024, con su género |
-| `charts_co_weekly_2024-01-11_clean.csv` | 200 × 12 | Spotify Charts limpio, con `spotify_id` y artista principal |
-| `genre_summary.csv` | 10 × 8 | Apariciones, canciones, artistas y participación por género |
-| `genre_monthly_share.csv` | 120 × 3 | Participación mensual de cada género (formato largo) |
-| `artist_summary.csv` | 186 × 10 | Apariciones de cada artista principal con su género |
-
-### Cómo obtener el Dataset 1
-
-El archivo de Kaggle no se sube a GitHub por su tamaño (está en `.gitignore`).
-
-1. Entra al enlace de Kaggle de la tabla e inicia sesión.
-2. Descarga el dataset con el botón **Download** y descomprime el `.zip`.
-3. Copia `universal_top_spotify_songs.csv` en la carpeta `data/raw/`.
-
-> El dataset de Kaggle se actualiza con frecuencia. Este trabajo se hizo con una versión que va del **2023-10-18 al 2025-06-11**. Si descargas una versión más nueva, algunos números pueden cambiar y algunas validaciones con `assert` podrían avisarlo.
-
-## Transformaciones realizadas (EV07)
-
-### Lección 2 – Limpieza y estandarización
-
-Pipeline de funciones encadenadas con `pipe()`, con un informe de cambios paso a paso:
-
-| Paso | Transformación | Resultado |
-| --- | --- | --- |
-| 1 | Convertir fechas con `pd.to_datetime()` y filtrar Colombia 2024 | 2.110.316 → 17.461 filas; los 30.448 nulos (lista Global y otros países) quedan fuera |
-| 2 | Excluir las 3 fechas con posiciones repetidas (14, 16 y 18 de marzo) | 17.461 → 17.300 filas (346 días × 50) |
-| 3 | Quitar duplicados exactos | Sin cambios (regla de protección) |
-| 4 | Optimizar tipos (`int8`, `int16`, `Int8`, `Int64`) | Memoria de 8,4 a 7,7 MB |
-| 5 | Pasar a nulo el audio de canciones con duración 0 | Sin cambios en Colombia 2024 (regla de protección) |
-| 6 | Estandarizar textos (`\xa0`, espacios dobles y en los extremos) | Sin cambios en Colombia 2024 (regla de protección) |
-| 7 | Crear `main_artist` y `artist_count` | 25 → 27 columnas |
-| Charts | `previous_rank = -1` a nulo; `spotify_id` extraído de `uri`; artista principal | 44 faltantes disfrazados corregidos |
-
-Validación final con 15 reglas `assert` y comparación de la calidad antes y después.
-
-### Lección 3 – Filtrado, ordenamiento y agrupación
-
-- Categorización de cada aparición por género (`map()`) y por franja de posiciones (`pd.cut()`: Top 10, 11-25, 26-50).
-- Filtros con máscaras booleanas, `between()`, `isin()` y `query()`.
-- Cinco indicadores con `groupby()`, `agg()` y `pivot_table()`: participación por género, canciones y artistas por género, participación por franja, días en el número 1 y participación mensual.
-
-### Lección 4 – Combinación y estructuración
-
-- `merge()` con `validate` e `indicator=True` para comparar Kaggle con Spotify Charts y para unir los géneros.
-- No se usa `concat()`: no hay tablas con las mismas columnas que apilar, y apilar datos diarios con semanales sería una combinación artificial.
-- Dataset consolidado validado (clave única fecha + posición, sin nulos en las claves, géneros válidos y mismo resultado que la categorización de la Lección 3).
-- Exportación a CSV con verificación de ida y vuelta. Se usa CSV y no Parquet para no agregar `pyarrow` como dependencia.
+El análisis completo, con las 7 figuras, los hallazgos, las recomendaciones y las limitaciones, está en el [informe analítico](reports/analytical_report.md) ([versión PDF](reports/analytical_report.pdf)).
 
 ## Estructura del repositorio
 
 ```
 proyecto-spotify-colombia/
 ├── README.md
+├── prompts.md                          ← bitácora de prompts (EV09)
 ├── .gitignore
 ├── requirements.txt
 ├── data/
 │   ├── raw/
-│   │   ├── universal_top_spotify_songs.csv      (no se sube: ver "Cómo obtener el Dataset 1")
-│   │   ├── regional-co-weekly-2024-01-11.csv
-│   │   └── artist_genres.csv
+│   │   ├── artist_genres.csv           ← géneros de los 186 artistas principales
+│   │   └── regional-co-weekly-2024-01-11.csv   ← Spotify Charts (validación)
 │   └── processed/
-│       ├── top50_co_2024_clean.csv
+│       ├── top50_co_2024_clean.csv     ← dataset consolidado (17.300 × 30)
 │       ├── charts_co_weekly_2024-01-11_clean.csv
 │       ├── genre_summary.csv
 │       ├── genre_monthly_share.csv
 │       └── artist_summary.csv
 ├── notebooks/
-│   ├── data_quality.ipynb        (EV06)
-│   └── data_preparation.ipynb    (EV07)
+│   ├── data_quality.ipynb              ← EV05/EV06: diagnóstico de calidad
+│   ├── data_preparation.ipynb          ← EV07: limpieza y estructuración
+│   └── analytical_report.ipynb         ← EV09: análisis e informe
 └── reports/
     ├── data_quality.md
     ├── data_quality_findings.csv
-    └── main_artists.csv
+    ├── main_artists.csv
+    ├── analytical_report.md
+    ├── analytical_report.pdf
+    └── figures/                        ← 7 figuras del informe
 ```
 
-## Requisitos
+## Cómo reproducir el análisis
 
-- Python 3.12 o superior (pandas 3 necesita Python 3.11 o superior).
-- Git.
-- Unos 2 GB de memoria RAM libres para cargar el Dataset 1.
+**Requisitos:** Python 3.12 y Git. Los comandos son para Git Bash en Windows.
 
-## Instrucciones de ejecución
+1. Clona el repositorio y entra en la carpeta:
 
-Los comandos son para **Git Bash** en Windows.
+   ```bash
+   git clone https://github.com/jeferson-estiven-vargas/proyecto-spotify-colombia.git
+   cd proyecto-spotify-colombia
+   ```
 
-```bash
-# 1. Clonar el repositorio
-git clone https://github.com/jeferson-estiven-vargas/proyecto-spotify-colombia.git
-cd proyecto-spotify-colombia
+2. Crea y activa un entorno virtual:
 
-# 2. Crear y activar el entorno virtual
-python -m venv venv
-source venv/Scripts/activate      # macOS y Linux: source venv/bin/activate
+   ```bash
+   python -m venv venv
+   source venv/Scripts/activate
+   ```
 
-# 3. Instalar las dependencias
-python -m pip install -r requirements.txt
+   En macOS o Linux, el segundo comando es `source venv/bin/activate`.
 
-# 4. Copiar el Dataset 1 en data/raw/ (ver "Cómo obtener el Dataset 1")
+3. Instala las dependencias:
 
-# 5. Abrir Jupyter desde la raíz del proyecto
-jupyter lab
-```
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
 
-Ejecuta los notebooks en orden, con **Kernel → Restart Kernel and Run All Cells**:
+4. Abre `notebooks/analytical_report.ipynb` en VS Code o Jupyter, selecciona el kernel del `venv` y ejecuta **Restart + Run All**. El notebook lee los datos de `data/processed/` con rutas relativas y vuelve a generar las figuras en `reports/figures/`.
 
-1. `notebooks/data_quality.ipynb`: diagnóstico de calidad (EV06).
-2. `notebooks/data_preparation.ipynb`: limpieza, indicadores, combinación y exportación (EV07). Genera `reports/main_artists.csv` y los archivos de `data/processed/`.
+**Nota sobre los datos originales:** el archivo de Kaggle (`universal_top_spotify_songs.csv`) no se incluye en el repositorio por su tamaño. Solo hace falta para volver a ejecutar `notebooks/data_preparation.ipynb`. Descárgalo de [Kaggle](https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated) y guárdalo en `data/raw/`. El análisis final (`analytical_report.ipynb`) no lo necesita.
 
-Si el navegador muestra `ERR_FILE_NOT_FOUND`, copia en el navegador el enlace `http://localhost:8888/lab?token=...` que aparece en la terminal. También puedes abrir los notebooks en VS Code y seleccionar el kernel `venv`.
+## Uso de inteligencia artificial
 
-> **Nota de compatibilidad:** `requirements.txt` se generó con `pip freeze` en Windows. Si lo instalas en macOS o Linux y falla algún paquete exclusivo de Windows (por ejemplo `pywinpty`), quita esa línea e instala de nuevo.
+El proyecto se desarrolló con apoyo de **Claude (Claude Opus 5.5, Anthropic)**. Cada prompt quedó registrado en la [bitácora de prompts](prompts.md), con la técnica aplicada, la evidencia y la verificación. Se aplicaron las 12 técnicas del catálogo, y todo el código, las cifras y las referencias generadas con IA se verificaron contra las salidas del notebook y las fuentes oficiales.
 
-## Documentación del diagnóstico (EV06)
+## Fuentes de datos
 
-El detalle del diagnóstico de calidad está en el [informe técnico](reports/data_quality.md) y en la [tabla de hallazgos](reports/data_quality_findings.csv).
-
-## Herramientas
-
-Python 3.12.10 · pandas 3.1.0 · JupyterLab · VS Code · Git y GitHub
+- asaniczka. (2024). *Top Spotify songs in 73 countries (daily updated)* [Conjunto de datos]. Kaggle.
+- Spotify. (2024). *Weekly top songs Colombia: semana del 11 de enero de 2024* [Conjunto de datos]. Spotify Charts.
