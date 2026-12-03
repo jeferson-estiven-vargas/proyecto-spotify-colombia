@@ -436,12 +436,16 @@ dame los todas otravez y ya coregidas
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Contexto estructurado, Encadenamiento de prompts |
+| Objetivo del prompt | Obtener interpretaciones de las subpreguntas 2, 3 y 5 a partir de las salidas reales del análisis bivariado |
+| Evidencia del resultado | Celdas del Momento 5 en `notebooks/analytical_report.ipynb` |
 
 ```text
+[Envié 8 capturas de pantalla, sin texto: tablas genero_franja, participacion_mensual, perfil_genero, matriz de correlación, valores atípicos y Figuras 4, 5, 6 y 7]
+```
+
+**Verificación y ajustes:** comprobé cada cifra de las interpretaciones contra las tablas del notebook: 97,69 % del número 1 y 86,18 % del Top 10 (iguales a la EV07), mínimo 75,6 % y máximo 82,9 % mensual del urbano latino, y r = 0,12 en la Figura 7. Los `assert` confirmaron que cada franja y cada mes suman 100 %. Verifiqué que `tick_labels` existe en `boxplot` en la documentación de Matplotlib.
 
 ```
 
