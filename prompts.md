@@ -549,12 +549,28 @@ Responde con una tabla de 3 columnas: alternativa, ventaja, desventaja. Al final
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol, Encadenamiento de prompts, Few-shot, Restricciones, Formato de salida, Autoverificación |
+| Objetivo del prompt | Redactar las respuestas, los hallazgos, las recomendaciones y las limitaciones a partir de los resultados reales |
+| Evidencia del resultado | Momento 6 de `notebooks/analytical_report.ipynb` |
 
 ```text
+Actúa como analista de datos senior. Con los resultados reales de mi notebook que te compartí en esta conversación (Figuras 1 a 7, tablas frec_genero, genero_franja, participacion_mensual, perfil_genero, matriz de correlación y valores atípicos), redacta el Momento 6 de mi informe:
+
+1. Respuesta a cada una de las 5 subpreguntas (1 o 2 oraciones cada una).
+2. Respuesta a la pregunta analítica principal en un párrafo, citando valores y porcentajes.
+3. Entre 3 y 5 hallazgos clave con este formato. Ejemplo:
+"""
+**H1. El urbano latino domina el Top 50.** Qué se encontró: casi 4 de cada 5 apariciones son de urbano latino. Evidencia: 79,82 % de las 17.300 apariciones (Figura 1). Qué implica: competir en el Top 50 de Colombia es, en la práctica, competir dentro de este género.
+"""
+4. Al menos 3 recomendaciones accionables dirigidas a [ESCRIBE AQUÍ A QUIÉN VAN DIRIGIDAS, SEGÚN TU EV02], cada una derivada de un hallazgo.
+5. Limitaciones (cobertura, período, calidad de los datos, sesgos, variables faltantes) y próximos pasos.
+
+Restricciones: usa solo cifras que aparezcan en mis resultados; no inventes datos. Responde en Markdown.
+Al final, revisa tu propia respuesta: haz una lista de cada cifra que usaste e indica de qué tabla o figura sale. Si alguna no la puedes ubicar, márcala.
+```
+
+**Verificación y ajustes:** dejé sin completar a quién iban dirigidas las recomendaciones; la IA tomó el público del propósito del proyecto (artistas, emisoras y organizadores de eventos) y lo confirmé con mi EV02/EV06. En la autoverificación, la IA marcó 4 cifras calculadas que no aparecían en ninguna salida (54,2 %, "13 veces", tropical < 1 % y 346 de 366 días); agregué una celda que las calcula para que todas las cifras del informe se puedan ver en el notebook.
 
 ```
 
@@ -600,13 +616,27 @@ Responde con una tabla de 3 columnas: alternativa, ventaja, desventaja. Al final
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol, Contexto estructurado, Encadenamiento de prompts, Restricciones, Formato de salida |
+| Objetivo del prompt | Elaborar el informe analítico con las 10 secciones obligatorias y referencias APA 7 verificables |
+| Evidencia del resultado | `reports/analytical_report.md` y `reports/analytical_report.pdf` |
 
-```text
+Actúa como analista de datos senior. Con todos los resultados de mi notebook que te compartí en esta conversación y el Momento 6 ya redactado, elabora el archivo reports/analytical_report.md con esta estructura obligatoria:
+1. Portada (proyecto, aprendiz Jeferson Estiven Vargas, ficha 3169901, código GA1-220501094-01-AA1-EV09, fecha).
+2. Resumen ejecutivo (máximo media página).
+3. Contexto y pregunta analítica.
+4. Datos: fuentes y confiabilidad, diccionario de datos y resumen de la preparación (EV05 a EV07).
+5. Metodología, incluido cómo usé la IA.
+6. Resultados con las 7 figuras numeradas, tituladas e interpretadas (rutas relativas a reports/figures/).
+7. Respuesta a la pregunta y hallazgos.
+8. Recomendaciones.
+9. Limitaciones y próximos pasos.
+10. Referencias en APA 7.
 
+Restricciones: usa solo cifras que aparezcan en mis salidas del notebook; no inventes referencias. Marca cada referencia que yo deba comprobar en su página oficial antes de entregar.
+```
+
+**Verificación y ajustes:** comparé las cifras del informe con las salidas del notebook (79,82 %, 97,69 %, 86,18 %, 54,2 %, 0,63 %, entre otras). La IA marcó 4 referencias para verificar: abrí cada página oficial, completé la versión de pandas (3.1.0) con el Python del proyecto y quité las marcas; comprobé con `grep -c "VERIFICAR"` que no quedara ninguna (resultado 0). En el proceso detecté que la terminal activaba un `venv` de otra carpeta, así que consulté las versiones con `./venv/Scripts/python.exe`. Exporté el informe a PDF y revisé que se vieran las 7 figuras.
 ```
 
 **Verificación y ajustes:**
