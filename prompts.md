@@ -117,12 +117,31 @@ Pega aquí el prompt completo, tal como lo escribiste.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Contexto estructurado, Encadenamiento de prompts |
+| Objetivo del prompt | Obtener de 3 a 5 subpreguntas medibles a partir de la estructura real del dataset |
+| Evidencia del resultado | Celda de subpreguntas (Momento 2) de `notebooks/analytical_report.ipynb`; sección 2.3 de `reports/analytical_report.md` |
 
 ```text
+[Envié la salida del comando python -c que muestra shape, dtypes, filas de ejemplo y nulos de los 4 datasets procesados. Es el mismo prompt registrado completo en el apartado 2, que generó a la vez las subpreguntas y el diccionario.]
+```
+
+**Verificación y ajustes:** comprobé que las 5 subpreguntas usaran solo columnas que existen en el dataset (`genre`, `rank_band`, `daily_rank`, `month`, `share_percentage`, `popularity`, `danceability`, `energy`, `valence`). Acepté la recomendación de usar canciones únicas (`drop_duplicates("spotify_id")`) para las características musicales, porque una canción que dura muchos días en el ranking pesaría de más en los promedios.
+
+**Prompt 2:**
+
+| Campo | Registro |
+|---|---|
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Refinamiento iterativo |
+| Objetivo del prompt | Entender qué hacer con la tabla de subpreguntas propuesta |
+| Evidencia del resultado | Celda Markdown de subpreguntas en `notebooks/analytical_report.ipynb` |
+
+```text
+no entendi q tengo hacer con 1. Subpreguntas}
+```
+
+**Verificación y ajustes:** la IA aclaró que la tabla no era un archivo aparte, sino el contenido de la celda Markdown del notebook. La pegué y comprobé que se viera con formato.
 
 ```
 
@@ -327,12 +346,16 @@ note                        str
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Encadenamiento de prompts, Refinamiento iterativo |
+| Objetivo del prompt | Obtener completas las celdas de carga con rutas relativas y de validación con `shape`, `dtypes` e `info()` |
+| Evidencia del resultado | Celdas 1 a 6 de `notebooks/analytical_report.ipynb` |
 
 ```text
+Pega las 6 celdas que te pasé dos mensajes atrás: título, librerías y rutas, carga, `dtypes`/`info()`, `head(3).T` con los nulos, y las columnas de las tablas resumen. damelas
+```
+
+**Verificación y ajustes:** ejecuté las celdas y comprobé los tamaños: `top50 (17300, 30)`, `genre_summary (10, 8)`, `genre_monthly (120, 3)` y `artist_summary (186, 10)`, iguales a la EV07. Verifiqué que `snapshot_date` quedara como `datetime64` gracias a `parse_dates`. La ruta `RAIZ` funciona tanto desde `notebooks/` como desde la raíz del proyecto.
 
 ```
 
@@ -681,27 +704,29 @@ Restricciones: usa solo cifras que aparezcan en mis salidas del notebook; no inv
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Contexto estructurado, Cadena de pensamiento (paso a paso), Encadenamiento de prompts |
+| Objetivo del prompt | Planear la EV09 por etapas, con comandos de Git Bash para ramas y commits |
+| Evidencia del resultado | Rama `feature/analytical-report`; commit `12dd169` (docs: add prompt log template) |
 
 ```text
-
+teniendo en cuentas de todo los puntos de los EVOS que se han realizado ayudame arealizar la ultima activada ques es el EVO9 paso a paso y si es necesario con comados gitbash
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** adjunté la guía de la EV09 y la plantilla `prompts.md` como contexto. Antes de cada commit revisé `git status` y `git diff`. Detecté que un commit (`d84d4d1`) había guardado sin querer una fila de la ficha cortada, y lo corregí con un commit nuevo (`94e00c3`) en lugar de reescribir el historial ya publicado.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Zero-shot |
+| Objetivo del prompt | Ubicar la ficha del proyecto dentro de `prompts.md` |
+| Evidencia del resultado | Ficha del proyecto en `prompts.md` (commit `12dd169`) |
 
-```text
+
+
+**Verificación y ajustes:** encontré la tabla con Ctrl + F, la llené y la revisé en la vista previa de Markdown (Ctrl + Shift + V).
 
 ```
 
@@ -726,20 +751,22 @@ Restricciones: usa solo cifras que aparezcan en mis salidas del notebook; no inv
 
 ## 10. Sustentación
 
-*Usa la IA para estructurar la presentación de 8 a 10 minutos, escoger las visualizaciones clave o practicar con preguntas que podría hacerte el instructor.*
 
 **Prompt 1:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol, Formato de salida, Restricciones, Encadenamiento de prompts |
+| Objetivo del prompt | Estructurar la presentación de 8 a 10 minutos y practicar con preguntas del instructor |
+| Evidencia del resultado | Presentación de la sustentación (6 diapositivas) |
 
-```text
+Actúa como instructor del SENA que evalúa la sustentación de mi proyecto final. Mi presentación dura entre 8 y 10 minutos y debe cubrir: el problema y la pregunta, los datos y su preparación, 2 o 3 visualizaciones clave, la respuesta y las recomendaciones, las limitaciones y un ejemplo de mi bitácora de prompts.
+1. Propón una estructura de 6 diapositivas con el tiempo de cada una y qué figura usar.
+2. Hazme 8 preguntas que me harías sobre el código, las cifras y las decisiones del proyecto, incluidas partes generadas con IA. No me des las respuestas: primero quiero intentarlo yo.
+Usa solo información de mi proyecto que está en esta conversación.
 
-```
+**Verificación y ajustes:** comprobé que los tiempos sumaran entre 8 y 10 minutos (9 minutos) y que las figuras propuestas existieran en `reports/figures/`. Pedí las preguntas sin respuestas para practicar sin depender de la IA; respondí cada una revisando el código y las salidas del notebook.
 
 **Verificación y ajustes:**
 
@@ -778,36 +805,42 @@ Restricciones: usa solo cifras que aparezcan en mis salidas del notebook; no inv
 ## 11. Depuración y corrección de errores
 
 *Registra aquí los prompts con los que resolviste errores de ejecución o resultados incorrectos. Incluye el mensaje de error y el código afectado dentro del prompt.*
-
 **Prompt 1:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Contexto estructurado, Refinamiento iterativo |
+| Objetivo del prompt | Resolver el error al importar Matplotlib en el notebook |
+| Evidencia del resultado | Celda de librerías de `notebooks/analytical_report.ipynb`; `requirements.txt` con `matplotlib==3.11.2` |
 
 ```text
-
+[Captura de pantalla del error, sin texto adicional:]
+ModuleNotFoundError: No module named 'matplotlib'
+Cell In[1], line 4
+import matplotlib.pyplot as plt
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** la primera solución (instalar desde la terminal) no funcionó porque la terminal y el kernel usaban Pythons distintos. Lo comprobé con `print(sys.executable)` e instalé con `%pip install matplotlib` dentro del kernel; luego reinicié el kernel y la celda corrió sin error. Corregí `requirements.txt`, porque tenía `matplotlib==3.10.0`, un número de ejemplo de la IA, por la versión real instalada: 3.11.2.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Contexto estructurado |
+| Objetivo del prompt | Entender por qué `pip show pandas` decía que pandas no estaba instalado |
+| Evidencia del resultado | Versión de pandas (3.1.0) en las referencias de `reports/analytical_report.md` |
 
 ```text
-
+[Captura de pantalla, sin texto adicional:]
+$ python -m pip show pandas
+WARNING: Package(s) not found: pandas
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** la IA identificó que el `venv` no estaba activo y, después, que el script `activate` apuntaba a un `venv` de otra carpeta (`Documents`). Consulté las versiones con el Python del proyecto, `./venv/Scripts/python.exe`: pandas 3.1.0 y matplotlib 3.11.2.
+
+
 
 **Prompt 3:**
 
@@ -831,38 +864,42 @@ Restricciones: usa solo cifras que aparezcan en mis salidas del notebook; no inv
 ### 12.1 Técnicas usadas por apartado
 
 Marca con una X las técnicas que aplicaste en cada apartado.
-
 | Apartado | Zero-shot | Few-shot | Rol | Contexto | Formato | Delimitadores | Restricciones | Paso a paso | Encadenamiento | Iterativo | Autoverificación | Alternativas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1. Planteamiento | | | | | | | | | | | | |
-| 2. Diccionario de datos | | | | | | | | | | | | |
-| 3. Carga y validación | | | | | | | | | | | | |
-| 4. Análisis univariado | | | | | | | | | | | | |
-| 5. Análisis bivariado | | | | | | | | | | | | |
-| 6. Visualización | | | | | | | | | | | | |
-| 7. Hallazgos | | | | | | | | | | | | |
-| 8. Informe | | | | | | | | | | | | |
-| 9. Repositorio | | | | | | | | | | | | |
-| 10. Sustentación | | | | | | | | | | | | |
-| 11. Depuración | | | | | | | | | | | | |
+| 1. Planteamiento | | | | X | | | | | X | X | | |
+| 2. Diccionario de datos | | | | X | | X | | | X | | | |
+| 3. Carga y validación | | | | | | | | | X | X | | |
+| 4. Análisis univariado | | | | X | | | | | X | X | | |
+| 5. Análisis bivariado | | | | X | | | | | X | | | |
+| 6. Visualización | | | X | X | X | | X | | | | | X |
+| 7. Hallazgos | | X | X | | X | | X | | X | | X | |
+| 8. Informe | | | X | X | X | | X | | X | | | |
+| 9. Repositorio | X | | | X | | | | X | X | | | |
+| 10. Sustentación | | | X | | X | | X | | X | | | |
+| 11. Depuración | | | | X | | | | | | X | | |
 
 ### 12.2 Errores de la IA que detectaste
 
 | Apartado | Qué respondió mal la IA | Cómo lo detectaste | Cómo lo corregiste |
-|---|---|---|---|
+
 | 2. Diccionario de datos | Indicó que `genre_confidence` tenía solo los valores alta/media/baja | `value_counts()` mostró un cuarto valor: `revisar` (391 filas) | Corregí la unidad en el diccionario a alta/media/baja/revisar |
 | 4. Análisis univariado | Calculó la media de popularidad incluyendo 98 canciones con valor 0 (media 49,8) | El histograma mostraba una barra aislada en 0 y la media estaba lejos de la mediana | Traté los ceros como faltantes; la media corregida (64,62) quedó casi igual a la mediana (64,50) |
-| | | | |
+| 11. Depuración | Dio `matplotlib==3.10.0` como ejemplo de versión y la copié en `requirements.txt` | `pip show` mostró que la versión instalada era 3.11.2 | Corregí `requirements.txt` con la versión real (3.11.2) |
+| 9. Repositorio | Afirmó que la ficha no había quedado en el commit `12dd169` porque el archivo tenía cambios sin guardar | `git diff` mostró que la ficha sí estaba en el commit; el cambio sin guardar era una fila cortada | Corregí la fila (`Anthropic |`) con un commit nuevo (`94e00c3`) |
 
 ### 12.3 Reflexión final
 
-Responde en un párrafo cada pregunta:
+**1. ¿En qué apartados te ayudó más la IA y por qué?**
+En el análisis bivariado (5) y en la visualización (6), porque me ayudó a escribir código de Pandas y Matplotlib que no conocía bien, como `crosstab(normalize="columns")`, `pivot_table()` y los gráficos de barras apiladas. También en la depuración (11): el error de Matplotlib lo resolví al entender que la terminal y el notebook usaban Pythons distintos.
 
-1. ¿En qué apartados te ayudó más la IA y por qué?
-2. ¿Qué técnica de prompting te dio mejores resultados? Da un ejemplo de cómo cambió la respuesta al aplicarla.
-3. ¿Qué decisiones del proyecto tomaste tú y no la IA?
-4. ¿Qué aprendiste sobre la forma de pedirle cosas a un asistente de IA?
+**2. ¿Qué técnica de prompting te dio mejores resultados? Da un ejemplo.**
+La autoverificación. En el apartado 7 le pedí a la IA que al final revisara de dónde salía cada cifra; marcó 4 que no aparecían en ninguna salida del notebook (54,2 %, "13 veces", tropical < 1 % y 346 de 366 días). Sin esa revisión, el informe habría tenido cifras que yo no podía mostrar en el notebook. Agregué una celda que las calcula y así descubrí que el tropical era exactamente 0,63 %.
 
+**3. ¿Qué decisiones del proyecto tomaste tú y no la IA?**
+Tratar la popularidad 0 como valor faltante después de ver el histograma; contar los géneros por apariciones y las características musicales por canciones únicas; elegir las barras apiladas para la Figura 4 entre las 3 alternativas; conservar los valores atípicos; y a quién van dirigidas las recomendaciones, según el propósito de mi EV02.
+
+**4. ¿Qué aprendiste sobre la forma de pedirle cosas a un asistente de IA?**
+Que un prompt con contexto real (mis columnas, mis salidas) da respuestas mucho más útiles que uno general, y que siempre hay que verificar: la IA se equivocó en el diccionario, en la popularidad y en una versión de `requirements.txt`. Aprendí a pedir la respuesta completa cuando las instrucciones por partes me confundían, y que soy yo quien responde por cada cifra que entrego.
 ### 12.4 Conversaciones completas (opcional)
 
 | Apartado | Enlace o archivo |
@@ -872,8 +909,8 @@ Responde en un párrafo cada pregunta:
 ### 12.5 Declaración de uso responsable
 
 Declaro que los prompts registrados en esta bitácora son los que usé realmente. Verifiqué el código, las cifras y las referencias generadas con IA, y puedo explicar cada parte del proyecto durante la sustentación.
-
-**Nombre del aprendiz:** ______________________ **Fecha:** ______________
+**Nombre del aprendiz:** Jeferson Estiven Vargas
+**Fecha:** 2 de diciembre de 2026
 
 > En la lista de referencias del informe, cita el asistente de IA en formato APA 7.ª. Por ejemplo:
 > OpenAI. (2025). *ChatGPT* (versión del 15 de octubre) [Modelo de lenguaje de gran tamaño]. https://chat.openai.com
