@@ -491,12 +491,19 @@ dame los todas otravez y ya coregidas
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Rol, Contexto estructurado, Generación de alternativas, Restricciones, Formato de salida |
+| Objetivo del prompt | Comparar alternativas para la Figura 4, porque las barras agrupadas no dejaban ver los géneros pequeños |
+| Evidencia del resultado | Celda de la Figura 4 en `notebooks/analytical_report.ipynb` y `reports/figures/genre_by_rank_band.png` |
 
 ```text
+Actúa como experto en visualización de datos. En mi proyecto tengo 7 figuras: barras horizontales de géneros, histograma de popularidad, barras de los 10 artistas principales, barras agrupadas de género por franja de posición, líneas de evolución mensual, boxplot de popularidad por género y dispersión de danceability vs energy.
+Para la Figura 4 (barras agrupadas de 4 géneros × 4 franjas, donde el urbano latino tiene valores entre 75 % y 98 % y los demás menos del 10 %), propón 3 alternativas de visualización y compáralas.
+Restricciones: solo Matplotlib y Pandas, sin Seaborn.
+Responde con una tabla de 3 columnas: alternativa, ventaja, desventaja. Al final, recomienda una y explica por qué.
+```
+
+**Verificación y ajustes:** elegí las barras apiladas al 100 % porque responden directamente la subpregunta 2. Descarté la escala logarítmica porque el pop y la popular colombiana tienen 0 % en el Número 1 y el logaritmo de 0 no existe. Comprobé que cada barra sume 100 % y que el Número 1 del urbano latino muestre 97,7 %, igual que la tabla `genero_franja` y la EV07.
 
 ```
 
