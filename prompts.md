@@ -378,27 +378,34 @@ note                        str
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Contexto estructurado, Encadenamiento de prompts |
+| Objetivo del prompt | Revisar los resultados del análisis univariado y validar la distribución de la popularidad |
+| Evidencia del resultado | Celdas del Momento 4 en `notebooks/analytical_report.ipynb`: diagnóstico y decisión sobre `popularity = 0` |
 
 ```text
-
++
+[Captura adjunta de la salida de la celda de popularidad 0: 98 de 428 canciones, 3050 apariciones, popularidad sin ceros con media 64.62 y mediana 64.50]
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** en el histograma vi una barra aislada en 0 y la media (49,8) muy lejos de la mediana (59,0). Conté los ceros (98 canciones, 22,9 %), decidí tratarlos como valor faltante y comprobé que la media corregida (64,62) quedara casi igual a la mediana (64,50).
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Opus 5.5) |
+| Técnica(s) de prompting | Refinamiento iterativo |
+| Objetivo del prompt | Obtener las celdas del análisis univariado completas y corregidas, en lugar de cambios por partes |
+| Evidencia del resultado | Celdas del Momento 4 en `notebooks/analytical_report.ipynb` |
 
 ```text
+dame los todas otravez y ya coregidas
+```
+
+**Verificación y ajustes:** ejecuté Restart + Run All sin errores. Comprobé que `count` de popularidad fuera 330 (sin los 98 ceros), que la suma de géneros fuera 17.300 y que coincidiera con `genre_summary` de la EV07 (`assert`). Agregué `set_xlim` en la Figura 3 porque la etiqueta 3041 tocaba el borde, y corregí la interpretación al ver que Xavi (regional mexicano) también está en el top 10.
+
+
 
 ```
 
@@ -802,8 +809,8 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 
 | Apartado | Qué respondió mal la IA | Cómo lo detectaste | Cómo lo corregiste |
 |---|---|---|---|
-| | | | |
-| | | | |
+| 2. Diccionario de datos | Indicó que `genre_confidence` tenía solo los valores alta/media/baja | `value_counts()` mostró un cuarto valor: `revisar` (391 filas) | Corregí la unidad en el diccionario a alta/media/baja/revisar |
+| 4. Análisis univariado | Calculó la media de popularidad incluyendo 98 canciones con valor 0 (media 49,8) | El histograma mostraba una barra aislada en 0 y la media estaba lejos de la mediana | Traté los ceros como faltantes; la media corregida (64,62) quedó casi igual a la mediana (64,50) |
 | | | | |
 
 ### 12.3 Reflexión final
