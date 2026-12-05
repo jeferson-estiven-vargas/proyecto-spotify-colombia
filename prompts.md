@@ -395,7 +395,6 @@ Pega las 6 celdas que te pasé dos mensajes atrás: título, librerías y rutas,
 
 ## 4. Análisis univariado
 
-*Usa la IA para generar el código de medidas de tendencia central, dispersión y frecuencias, y para apoyar la interpretación de cada resultado.*
 
 **Prompt 1:**
 
@@ -709,8 +708,7 @@ Restricciones: usa solo cifras que aparezcan en mis salidas del notebook; no inv
 | Objetivo del prompt | Planear la EV09 por etapas, con comandos de Git Bash para ramas y commits |
 | Evidencia del resultado | Rama `feature/analytical-report`; commit `12dd169` (docs: add prompt log template) |
 
-```text
-teniendo en cuentas de todo los puntos de los EVOS que se han realizado ayudame arealizar la ultima activada ques es el EVO9 paso a paso y si es necesario con comados gitbash
+
 ```
 
 **Verificación y ajustes:** adjunté la guía de la EV09 y la plantilla `prompts.md` como contexto. Antes de cada commit revisé `git status` y `git diff`. Detecté que un commit (`d84d4d1`) había guardado sin querer una fila de la ficha cortada, y lo corregí con un commit nuevo (`94e00c3`) en lugar de reescribir el historial ya publicado.

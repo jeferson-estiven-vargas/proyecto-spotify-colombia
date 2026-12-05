@@ -104,3 +104,6 @@ El proyecto se desarrolló con apoyo de **Claude (Claude Opus 5.5, Anthropic)**.
 
 - asaniczka. (2024). *Top Spotify songs in 73 countries (daily updated)* [Conjunto de datos]. Kaggle.
 - Spotify. (2024). *Weekly top songs Colombia: semana del 11 de enero de 2024* [Conjunto de datos]. Spotify Charts.
+
+## Video de presentacion del proyecto
+|-- https://youtu.be/WaPW4-F8z8w --|
