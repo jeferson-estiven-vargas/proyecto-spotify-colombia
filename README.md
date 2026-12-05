@@ -106,4 +106,5 @@ El proyecto se desarrolló con apoyo de **Claude (Claude Opus 5.5, Anthropic)**.
 - Spotify. (2024). *Weekly top songs Colombia: semana del 11 de enero de 2024* [Conjunto de datos]. Spotify Charts.
 
 ## Video de presentacion del proyecto
-|-- https://youtu.be/WaPW4-F8z8w --|
+|-- https://drive.google.com/file/d/15BG71LVTmgUoMZckLaf_CfpSAuRpEf-C/view?usp=sharing --| 
+(se subio en drive porque el video era muy pesado en youtube)
